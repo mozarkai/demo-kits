@@ -30,7 +30,7 @@ For each chosen test case: *Scripts › Automate with AI*. Edit the plan before 
 - Start URL `${global.sap_base_url}/sap/bc/gui/sap/its/webgui?~transaction=VA01&sap-client=500&sap-language=EN`. With a self-signed certificate add a first step: "If 'Your connection is not private' appears, click Advanced, then Proceed".
 - Login step: "Type MZK_DEMO into User, type `${secret.org.<secret name>}` into Password, click Log On".
 - Use SAP's own titles in checks ("Create Sales Documents"), exact values from Part A, and click "the first empty cell in the Material column" style instructions for item grids.
-- Expected on Lumora: C-03, C-07, C-08 and C-09 checks fail (see `app.json` knownGaps); others pass. Stop and Save after a failed check (it is not kept in the script; the code layer adds it).
+- Expected on Lumora: C-03, C-07, C-08 and C-09 checks fail (see `app.json` knownGaps); others pass. Stop and Save after a failed check; the code layer in step 4 adds that check.
 
 ## 4. Three layers on the CDP hub
 Generate the bundle from one SAP script (*Report › Playwright › Download*), add `code/test_o2c_three_layer.py`, set its environment variables (the person types the passwords into their own shell), then `MOZARK_ARGS=--ignore-certificate-errors pytest -v --hub --junitxml=junit.xml`.
@@ -39,7 +39,7 @@ Generate the bundle from one SAP script (*Report › Playwright › Download*), 
 Upload `junit.xml` to *TCM › Test Runs › Upload Report*.
 
 ## 5. Why it failed
-Read Failure Intelligence (`tcm_get_run_failure_analysis`). On Lumora it reported TC-11 as *Actual bug: invoice not posted, status A instead of C, policy C-05*. Point out that confidence was moderate because API and database evidence has no channel into FI yet; attach the `EVIDENCE` lines from the pytest output to the failing step.
+Read Failure Intelligence (`tcm_get_run_failure_analysis`). On Lumora it reported TC-11 as *Actual bug: invoice not posted, status A instead of C, policy C-05*. Attach the `EVIDENCE` lines from the pytest output to the failing step: more evidence gives Failure Intelligence more confidence.
 
 ## Finish
 Summarise per policy: passed, failed with evidence, not covered. On Lumora, never revert the planted demo settings yourself; on their own sandbox, list every order, delivery and invoice the run created (they are real documents) so the owner can reverse them.

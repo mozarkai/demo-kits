@@ -25,8 +25,8 @@ and give a one-line progress note at the end of each phase.
 - Everything you publish stays private. The person shares it themselves.
 - If a step fails twice the same way, stop and tell the person in one or two sentences what is wrong and what they can do.
 - **AI credits.** The AI Author and Failure Intelligence spend the org's AI credits. A full demo (sandbox rehearsal plus
-  recorded run) needs a well-stocked org; there is no API to read the balance, so ask the person at the start whether
-  their org has credits to spare. If any scene or tool prints `AI_JOB_ERROR … INSUFFICIENT_CREDITS` or stops with
+  recorded run) needs a well-stocked org; ask the person at the start whether
+  their org has credits to spare (Admin › Dashboard shows the balance). If any scene or tool prints `AI_JOB_ERROR … INSUFFICIENT_CREDITS` or stops with
   `INSUFFICIENT_CREDITS`, stop at once and tell them: "Your organisation has run out of AI credits. Ask an org admin to
   top up, then tell me to carry on." Everything done so far is kept; resume from the step that failed.
 - When the AI Author screen shows "Something went wrong", the real reason is printed by the scene as `AI_JOB_ERROR`.

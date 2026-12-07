@@ -38,4 +38,4 @@ Uses TC "A learner enrolled through the API sees the program on their home page"
 ## Notes
 - Every response is also kept as `${response}`; a later step can read `${response.data.orderId}` without an extraction. Extract when the name helps the reader.
 - The register step uses a fixed email, so a replay fails with "already registered". For repeatable runs feed emails from a Web Studio **Dataset** or the Test Data Hub dataset (scenario-test-data).
-- Pasting a whole cURL into the URL box does not import it (known-issues K10): fill the fields.
+- Fill the `/api` form field by field (method, URL, headers, body, Checks, Extract).

@@ -65,7 +65,7 @@ Replace `mozarkai/demo-kits` in `README.md` and in the guide (`doc/index.html`, 
 
 ## 5. Release an update
 
-1. Change the files; update `reference/known-issues.md` if the platform changed.
+1. Change the files; update `reference/working-notes.md` if how a step is done changed. Keep platform defects out of this public repo; they belong in the internal findings page.
 2. Bump `version` in `plugins/mozark-onboarding/.claude-plugin/plugin.json`. Users only receive an update when it changes.
 3. `claude plugin validate --strict ./plugins/mozark-onboarding`
 4. Commit and push.

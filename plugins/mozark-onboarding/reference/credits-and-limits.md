@@ -25,7 +25,7 @@ Read the balance before and after every AI step with `acp_get_usage_report` (row
 | Earlier measurement: AI Author 11 requirements → 63 test cases | about 6.3 credits (more than a Free month) |
 
 ## When credits run out
-The AI Author screen says "Something went wrong" and Web Studio commands silently disappear; the API returns HTTP 402 `Insufficient agent credits`. Stop and say: "Your organisation has used this month's AI credits. An org admin can add credits (Admin > License Management), or we can continue next month." Everything done so far is kept.
+AI steps stop when the month's credits are used. Read `acp_get_usage_report`; if `agent_credits` remaining is 0, stop and say: "Your organisation has used this month's AI credits. An org admin can add credits (Admin > License Management), or we can continue next month." Everything done so far is kept.
 
 ## Keep scenarios inside 5 credits
 - Pick at most 2–4 requirements per AI Author job.

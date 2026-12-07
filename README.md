@@ -23,7 +23,7 @@ On claude.ai or Claude Desktop: Customize › Plugins › Add marketplace (or Up
 | `plugins/mozark-onboarding/.mcp.json` | Connects the Mozark MCP server (you sign in through Mozark; no keys are stored) |
 | `plugins/mozark-onboarding/skills/start` | Asks your problem, checks your account and credits, routes you |
 | `plugins/mozark-onboarding/skills/scenario-*` | One hands-on scenario per problem |
-| `plugins/mozark-onboarding/reference/` | Platform map, credits and limits, known issues |
+| `plugins/mozark-onboarding/reference/` | Platform map, credits and limits, working notes |
 | `plugins/mozark-onboarding/scenarios/edu-learning/` | The practice app's PRD, screens, test-data schema, added checks, and the full STLC kit |
 
 ## Scenarios

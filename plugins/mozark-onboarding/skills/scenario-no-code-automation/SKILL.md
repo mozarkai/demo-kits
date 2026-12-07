@@ -21,9 +21,9 @@ Uses the test case "Search for "C++" shows programs or the empty state without a
 5. Back in TCM, **Scripts** now shows *Web script v1* with its last result, **Replay v1** and **Report**. Open **Report**: each instruction with its steps and screenshots.
 6. **Replay** (`interact_replay` or the button) re-runs the saved script in a fresh browser.
 
-## What to say about the limits (honest and useful)
-- The saved script contains only the steps that were recorded. The check after typing C++ never completed, so it is not in the script. To test that a bug is fixed, either re-record after the fix, or add the check in code (next scenario).
-- Interact records screens and locators, not network calls. For network evidence use the code route on the CDP hub.
+## How recording works (explain this)
+- A web script keeps the steps that ran. When a run stops on a real defect, the check that found it is added in code in the next scenario, so the fix can be verified on every run.
+- Web scripts check what the user sees. For network-level evidence, use the code route on the CDP hub with network and console logs on.
 - Variables (`${name}`), Secrets and Datasets live in Web Studio. Use Secrets for passwords, never type them into an instruction.
 
 ## Finish

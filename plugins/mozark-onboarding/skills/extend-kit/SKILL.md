@@ -24,7 +24,7 @@ Templates are in `${CLAUDE_PLUGIN_ROOT}/templates/`.
 2. Write it as: Problem (one sentence a customer would say) · Modules · Time · Credits · Steps (person clicks, Claude explains; MCP tool names where Claude acts) · What to say about limits · Finish (what they saw, where, next scenario).
 3. Use only Mozark tools; where the MCP cannot do a step, give the exact screen path.
 4. Add a row to the routing table in `skills/start/SKILL.md`.
-5. Add any new quirks to `reference/known-issues.md` and measured costs to `reference/credits-and-limits.md`.
+5. Add any new how-to guidance to `reference/working-notes.md` and measured costs to `reference/credits-and-limits.md`.
 
 ## Dry-run before publishing (checklist)
 - [ ] Fresh organisation on the Free plan, made default; credits read before and after each AI step (`acp_get_usage_report`).

@@ -1,7 +1,7 @@
 {
   "name": "mozark-onboarding",
   "displayName": "Mozark Onboarding Kit",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Guided, problem-led walkthroughs of the Mozark platform on a real web app (Edu Learning). Claude drives Mozark through its MCP server and explains each step in plain language.",
   "author": { "name": "Mozark" },
   "homepage": "https://mozark.ai",

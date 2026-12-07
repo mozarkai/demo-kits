@@ -39,7 +39,7 @@ If they are unsure, recommend: org setup → PRD to tests → no-code automation
 - The default practice app is `${user_config.app_under_test}` (Edu Learning). Its product doc is linked in `scenarios/edu-learning/app.json › sources.productDoc`. It has bugs on purpose; finding them is the point. Use throwaway learners with `@example.com` emails. Payments run in test mode only: if a payment response does not say test mode, stop.
 - Never write to a project the person did not choose for the demo. Ask before creating anything in a shared project.
 - Before every AI step, say what it will do and roughly what it costs. Afterwards, read the credits again.
-- Read `${CLAUDE_PLUGIN_ROOT}/reference/known-issues.md` before starting; it lists the platform quirks and their workarounds.
+- Read `${CLAUDE_PLUGIN_ROOT}/reference/working-notes.md` before starting and follow it.
 - Finish each scenario with: what they did, what Mozark found, where to see it (screen path), and the next scenario to try.
 - **Pause and resume.** Everything lives in the person's Mozark project. When they come back ("continue the … journey from step …"), read the project first (`tcm_list_requirements`, `tcm_list_test_cases`, `tcm_list_test_runs`, `interact_list_runs`, `tdh_list_models`) and pick up from what exists; never recreate what is there.
 - **Clean up on request.** List what the journey created, ask before deleting each kind (test runs, bugs, test cases, requirements, TDH schemas). Web scripts cannot be deleted; datasets expire after 15 days; SAP documents are listed for the SAP team to reverse.

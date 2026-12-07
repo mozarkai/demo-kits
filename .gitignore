@@ -11,3 +11,4 @@ doc-lumora/
 **/__pycache__/
 .DS_Store
 .env
+doc-internal/
