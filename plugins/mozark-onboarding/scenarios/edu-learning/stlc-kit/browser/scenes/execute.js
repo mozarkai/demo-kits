@@ -1,0 +1,51 @@
+// Phase 3 Execute: CI console replay, the Playwright report, then "Upload test report" into TCM.
+const path = require('path');
+module.exports = async ({ page, mark, click, hover, go, scrollBy, waitUntil, S, KIT, RUN }) => {
+  const REPORT = path.join(KIT, 'suite', 'demo', 'reports', 'html', 'index.html');
+  const ZIP = path.join(RUN, 'report.zip');
+  const heroTitle = (S.heroes && S.heroes.backend && S.heroes.backend.scenario) || 'TC-';
+  await page.goto('file://' + path.join(RUN, 'term.html')); await page.waitForTimeout(800);
+  mark('SCENE CI run');
+  await page.evaluate(() => window.play(110));
+  await waitUntil(() => page.evaluate(() => window.done === true), 'ci replay', 180e3, 500);
+  await page.waitForTimeout(2500);
+
+  mark('SCENE Playwright report');
+  await page.goto('file://' + REPORT); await page.waitForTimeout(2500);
+  await hover(page.locator('a, span', { hasText: /^Failed/ }).first(), 1200);
+  await click(page.locator('a, span', { hasText: /^Failed/ }).first(), 2000);
+  mark('SCENE Failing scenario');
+  await click(page.getByText(heroTitle).first(), 3000);
+  await scrollBy(500); await page.waitForTimeout(1500);
+  mark('SCENE Evidence attachments');
+  await scrollBy(1400); await page.waitForTimeout(2500);
+  await scrollBy(1400); await page.waitForTimeout(2500);
+
+  mark('SCENE Upload to TCM');
+  await go('/test-runs');
+  await page.waitForTimeout(1500);
+  await click(page.locator('button[title*="Upload test report"]:visible, button[aria-label*="Upload test report"]:visible').first(), 2500);
+  await page.locator('input[type=file][accept*=".zip"]').first().setInputFiles(ZIP);
+  await page.waitForTimeout(3000);
+  await click(page.locator('button:visible', { hasText: /Review & upload/ }).first(), 2000);
+  await waitUntil(async () => !(/Checking…|Checking\.\.\./.test(await page.evaluate(() => document.body.innerText))), 'report check', 10 * 60e3, 3000);
+  mark('SCENE Review matching');
+  await page.waitForTimeout(2500);
+  const list = page.locator('text=/→ TC-\\d+/').first();
+  await hover(list, 1800);
+  await scrollBy(900, list); await scrollBy(900);
+  await page.waitForTimeout(1500);
+  mark('SCENE Create run & upload');
+  await click(page.locator('button:visible', { hasText: /Create run & upload/ }).last(), 3000);
+  await waitUntil(async () => /test-runs\/[a-f0-9]{24}/.test(page.url()) || /Uploaded|created|Done/i.test(await page.evaluate(() => document.body.innerText.slice(-4000))), 'ingest', 10 * 60e3, 3000);
+  await page.waitForTimeout(4000);
+  mark('SCENE Test run');
+  await go('/test-runs'); await page.waitForTimeout(3000);
+  await click(page.locator('tbody tr:visible').first().locator('td').nth(2), 5000);
+  const total = S.scenarioCount || 0;
+  await waitUntil(async () => { const t = await page.evaluate(() => document.body.innerText); if (new RegExp('Test Cases \\(' + total + '\\)').test(t)) return true; await page.reload({ waitUntil: 'domcontentloaded' }); await page.waitForTimeout(4000); return false; }, 'run summary', 8 * 60e3, 8000);
+  const m = page.url().match(/test-runs\/([a-f0-9]{24})/); if (m) console.log('RUN_ID', m[1]);
+  await hover(page.getByText(/^Total$/).first(), 3000);
+  await scrollBy(700);
+  await page.waitForTimeout(3000);
+};

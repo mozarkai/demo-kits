@@ -1,0 +1,59 @@
+{
+ "id": "edu-learning",
+ "name": "Edu Learning (web course marketplace)",
+ "kind": "web",
+ "url": "https://testing.dev.mozark.ai",
+ "build": "edu-learning-web 2.0.1",
+ "sources": {
+  "productDoc": "https://claude.ai/artifact/NiSaReqZ5bXBDnxTs7ufe7",
+  "productDocNote": "PRD & UI walkthrough written from hands-on exploration, network capture and front-end review (20 Nov 2026)",
+  "prd": "stlc-kit/inputs/prd/edu-learning-prd.md",
+  "requirements": "prd-requirements.md",
+  "onboardingSlice": "prd-onboarding-slice.md",
+  "screens": "screens/",
+  "testData": "tdh/edu-learning.sql",
+  "code": "code/test_search_checks.py"
+ },
+ "knownBugs": [
+  {
+   "key": "backend",
+   "kind": "Backend exception",
+   "title": "Search for 'C++' crashes the backend",
+   "bug": "Search for C++, ( or * returns HTTP 500 'Invalid regular expression'"
+  },
+  {
+   "key": "link",
+   "kind": "Wrong URL",
+   "title": "The footer help link opens a 404",
+   "bug": "Footer 'Help & support' links to /suport"
+  },
+  {
+   "key": "data",
+   "kind": "Healthy network, wrong data",
+   "title": "Padded search returns the wrong programs",
+   "bug": "Search with leading/trailing spaces returns the wrong set; every call is 200 OK"
+  },
+  {
+   "key": "video",
+   "kind": "Content not playable",
+   "title": "Lesson videos will not play",
+   "bug": "Lesson YouTube videos are private"
+  },
+  {
+   "key": "logic",
+   "kind": "Business rule broken",
+   "title": "Opening a lesson marks it complete",
+   "bug": "Selecting a lesson marks it complete without watching"
+  }
+ ],
+ "mustCoverInPrd": [
+  "Search must accept special characters such as C++, ( and * and show results or 'Nothing matches.' without an error",
+  "Search must ignore leading and trailing spaces",
+  "The footer 'Help & support' link must open the Help Centre at /support",
+  "Enrolled learners must be able to play every lesson video",
+  "A lesson counts as complete only after it is watched to the end",
+  "Booking a mentor session needs a topic before 'Review booking' is enabled",
+  "Logging out must clear the learner's data from the browser"
+ ],
+ "verified": "Full dry run on preprod, fresh Free organisation, 7 Dec 2026"
+}

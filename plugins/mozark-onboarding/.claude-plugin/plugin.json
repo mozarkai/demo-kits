@@ -1,0 +1,25 @@
+{
+  "name": "mozark-onboarding",
+  "displayName": "Mozark Onboarding Kit",
+  "version": "0.3.0",
+  "description": "Guided, problem-led walkthroughs of the Mozark platform on a real web app (Edu Learning). Claude drives Mozark through its MCP server and explains each step in plain language.",
+  "author": { "name": "Mozark" },
+  "homepage": "https://mozark.ai",
+  "license": "Proprietary",
+  "keywords": ["testing", "qa", "onboarding", "mozark", "playwright", "test-data"],
+  "userConfig": {
+    "mozark_mcp_url": {
+      "type": "string",
+      "title": "Mozark MCP endpoint",
+      "description": "Copy it from Admin > Integrations > MCP. Production: https://mcp.mozark.ai/mcp",
+      "default": "https://mcp.mozark.ai/mcp",
+      "required": true
+    },
+    "app_under_test": {
+      "type": "string",
+      "title": "Practice app URL",
+      "description": "The web app the scenarios test. Leave the default to use Mozark's practice app.",
+      "default": "https://testing.dev.mozark.ai"
+    }
+  }
+}

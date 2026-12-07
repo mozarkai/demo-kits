@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "mozark": {
+      "type": "http",
+      "url": "${user_config.mozark_mcp_url}"
+    }
+  }
+}

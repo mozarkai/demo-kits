@@ -1,0 +1,29 @@
+# Lumora Consumer Brands — fictional consumer-goods company (oral care, personal care).
+# Sandbox client 500. Built on the US organisation copied from demo client 100:
+#   company code 1710, sales org 1710 / channel 10 / division 00, plant 1710, storage location 171A, purchasing org 1710.
+# Business partner numbers start with the client digit (5 = client 500): customers 51xxxxxx, suppliers 53xxxxxx.
+# Every object carries the LUM prefix (search term or product ID) so it can be found and rebuilt.
+sandbox: {client: "500", company: "Lumora Consumer Brands", prefix: LUM, industry: Consumer goods (CPG)}
+org:
+  company_code: {id: "1710", name: "Lumora Consumer Brands", city: "Chicago"}   # max 25 characters
+  plant: {id: "1710", name: "Lumora DC Chicago"}
+  sales_org: {id: "1710", name: "Lumora US Sales"}
+  purchasing_org: {id: "1710", name: "Lumora Procurement"}   # max 20 characters
+  storage_location: "171A"
+customers:   # all in California so the delivered US tax jurisdiction (CA00000000) applies
+  - {key: LUM-C01, id: "51000001", name: "Brightway Mart Inc.",        street: "W 7th St",          house: "600",  city: "Los Angeles", postal: "90017", region: CA}
+  - {key: LUM-C02, id: "51000002", name: "Northfield Grocers LLC",     street: "Market St",         house: "1200", city: "San Diego",   postal: "92101", region: CA}
+  - {key: LUM-C03, id: "51000003", name: "Coastline Pharmacy Group",   street: "W San Fernando St", house: "50",   city: "San Jose",    postal: "95113", region: CA}
+  - {key: LUM-C04, id: "51000004", name: "UrbanBasket Online Inc.",    street: "K St",              house: "1015", city: "Sacramento",  postal: "95814", region: CA}
+suppliers:
+  - {key: LUM-S01, id: "53000001", name: "Aurelia Contract Manufacturing", street: "Van Ness Ave", house: "2000", city: "Fresno",  postal: "93721", region: CA}
+  - {key: LUM-S02, id: "53000002", name: "Packwell Packaging Co.",         street: "Broadway",     house: "1300", city: "Oakland", postal: "94612", region: CA}
+  - {key: LUM-S03, id: "53000003", name: "Silverline Oral Care Supplies",  street: "Main St",      house: "2600", city: "Irvine",  postal: "92614", region: CA}
+products:    # trading goods (HAWA): bought from Aurelia, sold to retailers. price = list price per piece, cost = moving average
+  - {id: LUM-TP100,   text: "Lumora Fresh Mint Toothpaste 100 g", price: "3.49", cost: "1.20", kg: "0.150"}
+  - {id: LUM-TPWHT75, text: "Lumora Whitening Toothpaste 75 g",   price: "4.29", cost: "1.55", kg: "0.110"}
+  - {id: LUM-TBSOFT,  text: "Lumora Soft Toothbrush",             price: "2.99", cost: "0.80", kg: "0.030"}
+  - {id: LUM-MW500,   text: "Lumora Mouthwash 500 ml",            price: "5.99", cost: "2.10", kg: "0.560"}
+  - {id: LUM-SOAPHB,  text: "Lumora Herbal Soap Bar 100 g",       price: "1.79", cost: "0.55", kg: "0.110"}
+  - {id: LUM-SH250,   text: "Lumora Daily Shampoo 250 ml",        price: "6.49", cost: "2.40", kg: "0.280"}
+opening_stock: {quantity: "5000", movement: "561"}

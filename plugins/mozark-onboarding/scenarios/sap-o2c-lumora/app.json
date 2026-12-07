@@ -1,0 +1,50 @@
+{
+ "id": "sap-o2c-lumora",
+ "name": "SAP S/4HANA Order-to-Cash (Lumora Consumer Brands)",
+ "kind": "erp",
+ "system": "SAP S/4HANA 2025, client 500 (fictional company Lumora Consumer Brands, company code 1710)",
+ "access": "Mozark-hosted sandbox on request (ask your Mozark contact), or your own sandbox: byo-sandbox.md",
+ "sources": {
+  "dataPack": "data-pack.md",
+  "sandboxSpec": "sandbox-spec.yaml",
+  "byoSandbox": "byo-sandbox.md",
+  "code": "code/test_o2c_three_layer.py",
+  "scopeDoc": "https://claude.ai/artifact/4yukkgs6ZzzHdPcpVt2tqL"
+ },
+ "policies": [
+  "C-01 list price",
+  "C-02 payment terms and Incoterms",
+  "C-03 sales tax",
+  "C-04 delivery = order, stock reduced",
+  "C-05 invoice = order, journal balanced",
+  "C-06 no confirmation above stock",
+  "C-07 zero quantity rejected",
+  "C-08 duplicate customer reference rejected",
+  "C-09 orders above 10,000 USD held",
+  "C-10 creator does not post own invoice",
+  "C-11 complete document flow"
+ ],
+ "knownGaps": [
+  {
+   "policy": "C-03",
+   "finding": "No sales tax on California invoices (invoice 90000000: tax 0.00)"
+  },
+  {
+   "policy": "C-07",
+   "finding": "An order with quantity 0 can be saved"
+  },
+  {
+   "policy": "C-08",
+   "finding": "A second order with the same customer reference is accepted"
+  },
+  {
+   "policy": "C-09",
+   "finding": "Orders above 10,000 USD are not held"
+  },
+  {
+   "policy": "C-05",
+   "finding": "Demo plant: billing type F2 posting block, so a saved invoice is not posted to accounting"
+  }
+ ],
+ "verified": "Web Studio run TR-1 (7 scripts: 3 passed, 4 failed) and three-layer hub run TR-2, 30 Nov 2026; backend run TR-3, 3 Dec 2026"
+}

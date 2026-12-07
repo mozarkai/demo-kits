@@ -1,0 +1,21 @@
+name: edu-learning-e2e
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+      - run: npx playwright install --with-deps chrome
+      - run: npx bddgen && npx playwright test
+        env: { BASE_URL: https://testing.dev.mozark.ai, CI: 'true' }
+      - name: Package the HTML report for TCM (zip root is html/)
+        if: always()
+        run: cd reports && zip -qr ../tcm-upload.zip html
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: tcm-upload, path: tcm-upload.zip }

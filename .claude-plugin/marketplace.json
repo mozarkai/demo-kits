@@ -1,0 +1,12 @@
+{
+  "name": "mozark-demo-kits",
+  "owner": { "name": "Mozark" },
+  "metadata": { "description": "Problem-led demo and onboarding kits for the Mozark quality platform." },
+  "plugins": [
+    {
+      "name": "mozark-onboarding",
+      "source": "./plugins/mozark-onboarding",
+      "description": "Learn Mozark by solving real testing problems on a real web app: set up your org, turn a PRD into tests, automate without code, run code on the CDP hub, generate test data, and test API + UI journeys."
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+# Only the marketplace, the plugin and the README are published.
+explore/
+source/
+doc/
+doc-lumora/
+**/.idtoken
+**/.mcpsession
+**/state.json
+**/.venv/
+**/node_modules/
+**/__pycache__/
+.DS_Store
+.env

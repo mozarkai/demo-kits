@@ -1,0 +1,109 @@
+{
+ "kitVersion": "1.0",
+ "env": "preprod",
+ "tcmUrl": "https://testcontext.preprod.mozark.ai",
+ "tcmApi": "https://tcr-be.preprod.mozark.ai",
+ "acpApi": "https://api-admin.preprod.mozark.ai/admin-control/v1",
+ "cognito": {
+  "region": "ap-south-1",
+  "userPool": "ap-south-1_BJ9CuXnso",
+  "clientId": "7orlbinbki3ibrc3p4lo09lp4f"
+ },
+ "appUnderTest": {
+  "name": "Edu Learning",
+  "url": "https://testing.dev.mozark.ai",
+  "build": "edu-learning-web 2.0.1"
+ },
+ "defaultCredsPath": "~/mozark-demo/creds.txt",
+ "defaults": {
+  "appName": "Edu Learning",
+  "sandboxProject": "Edu Learning Sandbox",
+  "demoProject": "Edu Learning Assurance"
+ },
+ "requiredPermissions": [
+  "ai.workspace.access",
+  "ai.knowledge.manage",
+  "ai.testcases.generate",
+  "ai.testcases.save",
+  "tcr.requirements.create",
+  "tcr.testcases.create",
+  "tcr.testruns.create",
+  "tcr.testruns.read"
+ ],
+ "createPermissions": {
+  "app": "admin.apps.create",
+  "project": "admin.projects.create"
+ },
+ "forbiddenProjects": [],
+ "prd": {
+  "requirementsOnly": "inputs/prd/edu-learning-requirements.md",
+  "full": "inputs/prd/edu-learning-prd.md",
+  "referenceArtifact": "https://claude.ai/artifact/NiSaReqZ5bXBDnxTs7ufe7"
+ },
+ "screens": "inputs/screens",
+ "heroes": [
+  {
+   "key": "backend",
+   "video": "4b-analyse-backend-exception",
+   "kind": "Backend exception",
+   "title": "Search for 'C++' crashes the backend",
+   "requirement": "special character",
+   "testCase": "search.*(\\+|C\\+\\+|special char)",
+   "related": [
+    "parenthes",
+    "asterisk"
+   ],
+   "tour": "overview,full,logs,console,steps",
+   "bug": "Search for C++, ( or * returns HTTP 500 'Invalid regular expression'"
+  },
+  {
+   "key": "link",
+   "video": "4c-analyse-broken-link",
+   "kind": "Wrong URL",
+   "title": "The footer help link opens a 404",
+   "requirement": "footer|help centre|help center",
+   "testCase": "footer.*(help|support)|(help|support).*footer",
+   "tour": "overview,steps",
+   "bug": "Footer 'Help & support' links to /suport"
+  },
+  {
+   "key": "data",
+   "video": "4d-analyse-wrong-data",
+   "kind": "Healthy network, wrong data",
+   "title": "Padded search returns the wrong programs",
+   "requirement": "whitespace|spaces|trim",
+   "testCase": "search.*(leading.*trailing|trailing.*space|whitespace|leading space)",
+   "tour": "overview,logs",
+   "bug": "Search with leading/trailing spaces returns the wrong set; every call is 200 OK"
+  },
+  {
+   "key": "video",
+   "video": "4e-analyse-private-video",
+   "kind": "Content not playable",
+   "title": "Lesson videos will not play",
+   "requirement": "video|playback|lesson",
+   "testCase": "plays? (a |the )?lesson video|video.*without restriction|lesson completion toast",
+   "tour": "overview,steps",
+   "bug": "Lesson YouTube videos are private"
+  },
+  {
+   "key": "logic",
+   "video": "4f-analyse-business-logic",
+   "kind": "Business rule broken",
+   "title": "Opening a lesson marks it complete",
+   "requirement": "completion|progress",
+   "testCase": "without watching|partial(ly)? (watch|duration)|complete a lesson without|incomplete lesson watch|not marked complete|without engagement",
+   "tour": "overview,steps",
+   "bug": "Selecting a lesson marks it complete without watching"
+  }
+ ],
+ "mustCoverInPrd": [
+  "Search must accept special characters such as C++, ( and * and show results or 'Nothing matches.' without an error",
+  "Search must ignore leading and trailing spaces",
+  "The footer 'Help & support' link must open the Help Centre at /support",
+  "Enrolled learners must be able to play every lesson video",
+  "A lesson counts as complete only after it is watched to the end",
+  "Booking a mentor session needs a topic before 'Review booking' is enabled",
+  "Logging out must clear the learner's data from the browser"
+ ]
+}

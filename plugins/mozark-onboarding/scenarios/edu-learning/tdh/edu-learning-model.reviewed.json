@@ -1,0 +1,186 @@
+{
+ "entities": [
+  {
+   "name": "learners",
+   "fields": {
+    "learner_id": {
+     "kind": "uuid"
+    },
+    "full_name": {
+     "kind": "person",
+     "field": "full_name"
+    },
+    "email": {
+     "kind": "text",
+     "prompt": "Generate a realistic email value for a learner record. It should be an email address. Do not include specific dates, times or people's names. Return only the value.",
+     "unique": true,
+     "maxLength": 120,
+     "protection": "mask"
+    },
+    "phone": {
+     "kind": "text",
+     "prompt": "Generate a realistic phone value for a learner record. It should be a phone number in a common format. At most 15 characters. Do not include specific dates, times or people's names. Return only the value.",
+     "valueSource": {
+      "mode": "reuse",
+      "reuseFactor": 4
+     },
+     "maxLength": 15,
+     "protection": "mask"
+    },
+    "city": {
+     "kind": "text",
+     "prompt": "Generate a realistic city value for a learner record. It should be a city name only. At most 40 characters. Do not include specific dates, times or people's names. Return only the value.",
+     "valueSource": {
+      "mode": "reuse",
+      "reuseFactor": 4
+     },
+     "maxLength": 40
+    },
+    "signup_date": {
+     "kind": "datetime",
+     "start": "2021-12-07",
+     "end": "2026-12-07"
+    }
+   },
+   "primaryKey": "learner_id",
+   "columnOrder": [
+    "learner_id",
+    "full_name",
+    "email",
+    "phone",
+    "city",
+    "signup_date"
+   ]
+  },
+  {
+   "name": "enrolments",
+   "fields": {
+    "enrolment_id": {
+     "kind": "uuid"
+    },
+    "program": {
+     "kind": "weighted-categorical",
+     "values": [
+      "Full Stack Web Development Bootcamp",
+      "Data Science with Python",
+      "Digital Marketing Fundamentals",
+      "Financial Modelling and Valuation",
+      "Product Management Essentials"
+     ],
+     "weights": [
+      0.3,
+      0.25,
+      0.15,
+      0.15,
+      0.15
+     ]
+    },
+    "start_date": {
+     "kind": "datetime",
+     "start": "2021-12-07",
+     "end": "2024-06-07"
+    },
+    "end_date": {
+     "kind": "datetime",
+     "start": "2024-06-07",
+     "end": "2026-12-07",
+     "notBefore": "start_date"
+    },
+    "progress_pct": {
+     "kind": "range",
+     "min": 0,
+     "max": 100,
+     "valueType": "integer"
+    }
+   },
+   "primaryKey": "enrolment_id",
+   "columnOrder": [
+    "enrolment_id",
+    "learner_id",
+    "program",
+    "start_date",
+    "end_date",
+    "progress_pct"
+   ]
+  },
+  {
+   "name": "payments",
+   "fields": {
+    "payment_id": {
+     "kind": "uuid"
+    },
+    "amount_inr": {
+     "kind": "weighted-categorical",
+     "values": [
+      "1500.00",
+      "1200.00",
+      "1312.50",
+      "1400.00"
+     ],
+     "weights": [
+      0.55,
+      0.15,
+      0.15,
+      0.15
+     ]
+    },
+    "coupon_code": {
+     "kind": "weighted-categorical",
+     "values": [
+      "EDU20",
+      "FLASH12",
+      "WELCOME100",
+      ""
+     ],
+     "weights": [
+      0.15,
+      0.15,
+      0.15,
+      0.55
+     ]
+    },
+    "status": {
+     "kind": "weighted-categorical",
+     "values": [
+      "paid",
+      "refunded",
+      "failed"
+     ],
+     "weights": [
+      0.85,
+      0.1,
+      0.05
+     ]
+    }
+   },
+   "primaryKey": "payment_id",
+   "columnOrder": [
+    "payment_id",
+    "enrolment_id",
+    "amount_inr",
+    "coupon_code",
+    "status"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "child": "enrolments",
+   "fkField": "learner_id",
+   "parent": "learners",
+   "cardinality": {
+    "min": 1,
+    "max": 3
+   }
+  },
+  {
+   "child": "payments",
+   "fkField": "enrolment_id",
+   "parent": "enrolments",
+   "cardinality": {
+    "min": 1,
+    "max": 1
+   }
+  }
+ ]
+}

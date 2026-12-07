@@ -1,0 +1,14 @@
+{
+  "name": "edu-learning-e2e",
+  "private": true,
+  "description": "BDD Playwright suite for Edu Learning, generated from TCM AI Author test cases",
+  "scripts": {
+    "bddgen": "bddgen",
+    "test": "bddgen && playwright test",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.64.0",
+    "playwright-bdd": "9.2.1"
+  }
+}

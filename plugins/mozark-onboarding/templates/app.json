@@ -1,0 +1,19 @@
+{
+ "id": "my-app",
+ "name": "My App (what it is in a few words)",
+ "kind": "web | mobile | api | erp",
+ "url": "https://… (or 'system' for an ERP: release, client, company)",
+ "access": "How a user gets access, never the credentials themselves",
+ "sources": {
+  "productDoc": "link to the original PRD or product doc",
+  "prd": "prd.md",
+  "requirements": "prd-requirements.md",
+  "screens": "screens/",
+  "testData": "tdh/schema.sql",
+  "code": "code/"
+ },
+ "knownBugs": [
+  {"key": "short-key", "kind": "Backend | Wrong data | Broken link | Business rule | …", "title": "What the user sees", "bug": "What is actually wrong"}
+ ],
+ "verified": "Where and when the scenarios were dry-run"
+}

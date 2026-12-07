@@ -1,0 +1,122 @@
+{
+ "1-gather-prd-to-requirements": {
+  "rec": "gather",
+  "eyebrow": "STLC phase 1 of 4 · Gather",
+  "title": "From a PRD to requirements with the AI Author",
+  "subtitle": "{appName} · Mozark Test Context Manager",
+  "scenes": {
+   "Empty requirements list": "A new, empty project. Open the AI Author from Requirements.",
+   "Open AI Author": "A new, empty project. Open the AI Author from Requirements.",
+   "Knowledge base: add PRD": "Add the PRD to the project knowledge base. Every AI Author job can use it from now on.",
+   "Knowledge base: add screens": "Attach key screens of the app. The AI reads each screenshot, so requirements match the real UI.",
+   "Create and update requirements": "Create and update requirements → pick the PRD from the knowledge base → Read the PRD.",
+   "AI reads the PRD": "Create and update requirements → pick the PRD from the knowledge base → Read the PRD.",
+   "Review proposed requirements": "{reqCount} proposed requirements, grouped by module, each with priority, type and acceptance criteria. Nothing is saved until you review.",
+   "Create requirements": "Accept them: Create {reqCount} requirements.",
+   "Requirements list": "The requirements are in TCM, each traced back to the PRD section it came from.",
+   "Open a requirement": "The requirements are in TCM, each traced back to the PRD section it came from."
+  },
+  "waits": {
+   "screens read": "Reading 10 screens (sped up).",
+   "PRD read": "The AI reads the PRD section by section, checks existing requirements and finds affected tests (sped up).",
+   "PRD upload": "",
+   "requirements created": "Accept them: Create {reqCount} requirements."
+  },
+  "end": "{reqCount} requirements from one PRD",
+  "endSub": "Next: Design. The AI Author turns these requirements into test cases."
+ },
+ "2-design-requirements-to-test-cases": {
+  "rec": "design-1",
+  "eyebrow": "STLC phase 2 of 4 · Design",
+  "title": "From requirements to test cases",
+  "subtitle": "AI Author · requirements and the PRD in the knowledge base",
+  "scenes": {
+   "Test cases": "Test cases are empty. Open the AI Author and choose Create test cases.",
+   "Open AI Author": "Test cases are empty. Open the AI Author and choose Create test cases.",
+   "Pick requirements": "Pick the requirements to cover for this job.",
+   "Picking remaining requirements": "Picking the rest of the job (sped up).",
+   "Picked": "{job1Count} requirements in this job; the rest go in further jobs.",
+   "Test type and polarity": "Functional tests, positive and negative.",
+   "Generate": "Generate.",
+   "Review proposed test cases": "Each proposed test case has preconditions, steps with test data and expected results, and the acceptance criterion it covers.",
+   "Create test cases": "Accept them: the test cases are saved and linked to their requirements.",
+   "Test case list": "{tcCount} test cases across the jobs, each linked to the requirement it covers.",
+   "Open a test case": "Open one: the special-characters search case that will catch a real bug later."
+  },
+  "waits": {
+   "test cases generated": "The AI writes test cases for each requirement, using the PRD (sped up).",
+   "test cases created": "Accept them: the test cases are saved and linked to their requirements."
+  },
+  "end": "{tcCount} test cases, traced to {reqCount} requirements",
+  "endSub": "Next: Execute. The automated suite runs in CI and reports back to TCM."
+ },
+ "3-execute-ci-run-and-upload": {
+  "rec": "execute",
+  "eyebrow": "STLC phase 3 of 4 · Execute",
+  "title": "Run the automated suite in CI and report back to TCM",
+  "subtitle": "BDD Playwright scenarios built from the TCM test cases · every scenario keeps screenshots, console, network and HAR evidence",
+  "scenes": {
+   "CI run": "The BDD suite runs in CI (a local run stands in for the pipeline): {total} scenarios, each named after its TCM test case.",
+   "Playwright report": "Playwright report: {passed} passed, {failed} failed.",
+   "Failing scenario": "Each failure carries the error, a screenshot after every step, console-log.json, network-log.json and a HAR.",
+   "Evidence attachments": "Each failure carries the error, a screenshot after every step, console-log.json, network-log.json and a HAR.",
+   "Upload to TCM": "In TCM, Test Runs → Upload test report. Drop the zipped Playwright report.",
+   "Review matching": "Every result is matched to its existing test case by ID, so results and evidence land on the right test.",
+   "Create run & upload": "Create run & upload: an automated test run is created and the evidence is ingested.",
+   "Test run": "{runTr}: {total} tests, {passed} passed, {failed} failed. Failure Intelligence starts on every failure automatically."
+  },
+  "waits": {
+   "ci replay": "The BDD suite runs in CI (a local run stands in for the pipeline): {total} scenarios, each named after its TCM test case.",
+   "report check": "TCM reads the report: format, tests and attachments.",
+   "ingest": "Ingesting results (sped up).",
+   "run summary": "{runTr}: {total} tests, {passed} passed, {failed} failed. Failure Intelligence starts on every failure automatically."
+  },
+  "end": "{failed} failures, each with its full evidence, in TCM",
+  "endSub": "Next: Analyse. Failure Intelligence explains why each one failed."
+ },
+ "4a-analyse-run-overview": {
+  "rec": "overview",
+  "eyebrow": "STLC phase 4 of 4 · Analyse",
+  "title": "{failed} red tests. Which ones are real bugs?",
+  "subtitle": "Test run {runTr} · Failure Intelligence analysed every failure as soon as the run landed",
+  "scenes": {
+   "Run summary": "{runTr}: {total} tests, {passed} passed, {failed} failed.",
+   "Filter failures": "Filter to the {failed} failures.",
+   "Bugs filed": "Each failure was filed as a bug titled 'TIMEOUT', because that is how Playwright reports a failed check. The title tells you nothing about the cause."
+  },
+  "waits": {},
+  "end": "{fiSummary}",
+  "endSub": "Every verdict cites its evidence. The next videos open five of them."
+ },
+ "hero": {
+  "eyebrow": "Analyse · Problem {n} · {kind}",
+  "title": "{heroTitle}",
+  "subtitle": "{tc} · Failure Intelligence verdict: {categoryLabel}, {sub}, {confidence}% confidence{ambiguousNote}",
+  "scenes": {
+   "Overview": "Failed step, expected result and error, then the root cause: {cause}",
+   "Full analysis": "Full analysis: the other explanations (network, test script, UI) are weighed and ruled out, each with its evidence.",
+   "Logs & Traces": "Logs & Traces: the network calls the analysis cites.",
+   "Console": "Console: the messages the verdict also cites.",
+   "Steps and screenshot": "Steps: the failing step, the error and its screenshot."
+  },
+  "waits": {},
+  "end": "Root cause in one screen: {endLine}",
+  "endSub": "{endSub}"
+ },
+ "4g-analyse-human-review": {
+  "rec": "review",
+  "eyebrow": "Analyse · Problem 6 · AI-written tests and human review",
+  "title": "When the test is wrong, and when the verdict is",
+  "subtitle": "{rightTc} test script issue · {wrongTc} reviewed and corrected",
+  "scenes": {
+   "Test script verdict": "{rightTc}: the AI-written test is wrong. Verdict: test script issue, {rightConfidence}%. The fix is in the test.",
+   "Wrong verdict": "{wrongTc}: the verdict says {wrongCategory} at {wrongConfidence}%, but the evidence shows the test is at fault.",
+   "Review box": "Verdicts below the routing threshold are flagged for human review.",
+   "Correction options": "The reviewer corrects the category in one step; corrections are kept.",
+   "Correction saved": "The reviewer corrects the category in one step; corrections are kept."
+  },
+  "waits": {},
+  "end": "Verdicts are reviewable, and corrections are kept",
+  "endSub": "Our review of {runTr}: {reviewTally}."
+ }
+}
